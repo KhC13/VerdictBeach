@@ -2,7 +2,7 @@
 
 A full-stack corporate legal services website for **Verdict Beach**, the legal services vertical of Belvo Ventures Group. It presents practice areas clearly to startups and growing businesses, and lets prospective clients submit confidential enquiries that are validated and stored in a database for the intake team.
 
-**Live site:** https://verdict-beach-26dy.vercel.app/
+**Live site:** https://verdict-beach-peach.vercel.app/
 
 ---
 
