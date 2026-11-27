@@ -1,93 +1,61 @@
-import { Link } from 'react-router-dom';
-import { ArrowUp } from 'lucide-react';
-import Logo from './Logo';
-import Button from './Button';
-import AnimatedSection, { Reveal } from './AnimatedSection';
-import { navLinks, services } from '../data/content';
-import { company } from '../config/company';
+import React from "react";
+import { Link } from "react-router-dom";
+import Logo from "./Logo";
+import { company } from "../config/company";
 
-export default function Footer() {
-  const { contact } = company;
-
+const Footer = () => {
   return (
-    <footer className="relative overflow-hidden bg-navy text-ivory/75">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-10 left-1/2 -translate-x-1/2 select-none whitespace-nowrap font-serif text-[22vw] font-semibold uppercase leading-none tracking-tight text-ivory/[0.025]"
-      >
-        Verdict
-      </div>
-
-      <AnimatedSection className="container-vb relative pb-10 pt-20">
-        <div className="grid gap-14 lg:grid-cols-12">
-          <Reveal className="lg:col-span-5">
+    <footer className="relative bg-[#0B1324] text-slate-300 border-t border-white/10 overflow-hidden">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-16 relative z-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+          <div className="lg:col-span-2 space-y-4">
             <Logo />
-            <p className="mt-6 max-w-sm text-sm leading-relaxed">
-              {company.tagline} Verdict Beach is the legal services vertical of {company.parent}.
-            </p>
-            <div className="mt-8">
-              <Button to="/contact">Book a Consultation</Button>
-            </div>
-          </Reveal>
-
-          <Reveal className="lg:col-span-2">
-            <h3 className="font-sans text-[11px] font-medium uppercase tracking-[0.28em] !text-gold">Explore</h3>
-            <ul className="mt-5 space-y-3 text-sm">
-              {navLinks.map((l) => (
-                <li key={l.to}>
-                  <Link to={l.to} className="transition-colors hover:text-gold-300">
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-
-          <Reveal className="lg:col-span-2">
-            <h3 className="font-sans text-[11px] font-medium uppercase tracking-[0.28em] !text-gold">Services</h3>
-            <ul className="mt-5 space-y-3 text-sm">
-              {services.map((s) => (
-                <li key={s.id}>
-                  <Link to={`/contact?service=${s.id}`} className="transition-colors hover:text-gold-300">
-                    {s.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-
-          <Reveal className="lg:col-span-3">
-            <h3 className="font-sans text-[11px] font-medium uppercase tracking-[0.28em] !text-gold">Contact</h3>
-            <ul className="mt-5 space-y-3 text-sm">
-              {contact.verified ? (
-                <>
-                  {contact.email && <li className="break-words"><a href={`mailto:${contact.email}`} className="hover:text-gold-300">{contact.email}</a></li>}
-                  {contact.phone && <li><a href={`tel:${contact.phone.replace(/\s/g, '')}`} className="hover:text-gold-300">{contact.phone}</a></li>}
-                  {contact.address && <li>{contact.address}</li>}
-                </>
-              ) : (
-                <li><Link to="/contact" className="hover:text-gold-300">Send us an enquiry</Link></li>
-              )}
-            </ul>
-          </Reveal>
-        </div>
-
-        <div className="mt-16 flex flex-col gap-4 border-t border-ivory/10 pt-8 text-xs sm:flex-row sm:items-center sm:justify-between">
-          <div className="space-y-1.5">
-            <p>© {new Date().getFullYear()} Verdict Beach · A {company.parent} vertical.</p>
-            <p className="max-w-xl text-ivory/70">
-              Information on this website is general in nature and does not constitute legal advice.
+            <p className="text-sm text-slate-400 max-w-md leading-relaxed">
+              Strategic legal counsel and commercial advisory for modern enterprises and high-growth ventures.
             </p>
           </div>
-          <button
-            type="button"
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="inline-flex items-center gap-2 self-start text-ivory/75 transition-colors hover:text-gold-300 sm:self-auto"
-          >
-            Back to top <ArrowUp size={14} aria-hidden="true" />
-          </button>
+
+          <div>
+            <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C5A059] mb-5">
+              Navigation
+            </h4>
+            <ul className="space-y-3 text-sm">
+              <li><Link to="/" className="hover:text-white transition-colors">Home</Link></li>
+              <li><Link to="/about" className="hover:text-white transition-colors">About Us</Link></li>
+              <li><Link to="/services" className="hover:text-white transition-colors">Services</Link></li>
+              <li><Link to="/for-businesses" className="hover:text-white transition-colors">For Businesses</Link></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C5A059] mb-5">
+              CONTACT
+            </h4>
+            <ul className="space-y-3 text-sm text-slate-300">
+              <li>
+                <Link to="/contact" className="hover:text-white transition-colors">
+                  Send us an enquiry
+                </Link>
+              </li>
+              <li className="text-slate-400 leading-relaxed">
+                Belvo Ventures Group, Peru Baug, Goregaon East, Mumbai, Maharashtra 400063, India
+              </li>
+              <li>
+                <a href="tel:+918928466820" className="text-white font-medium hover:text-[#C5A059] transition-colors">
+                  +91 8928466820
+                </a>
+              </li>
+            </ul>
+          </div>
         </div>
-      </AnimatedSection>
+
+        <div className="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+          <p>© {new Date().getFullYear()} {company?.name || "Verdict Beach"}. All rights reserved.</p>
+          <p>A Belvo Ventures Group Vertical</p>
+        </div>
+      </div>
     </footer>
   );
-}
+};
+
+export default Footer;

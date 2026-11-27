@@ -1,15 +1,33 @@
-// Single source of truth for company details.
-// Verified contact details were NOT provided, so these are clearly marked placeholders.
-// Replace the values and set `verified: true` to display them as real details.
+export const COMPANY_INFO = {
+  name: "Verdict Beach",
+  parent: "Belvo Ventures Group",
+  tagline: "Legal Architecture for High-Velocity Founders & Modern Brands.",
+  domain: "belvo.buzz",
+  email: "legal@belvo.buzz",
+  phones: ["+91 8928466820"],
+  address:
+    "Belvo Ventures Group, Peru Baug, Goregaon East, Mumbai, Maharashtra 400063, India",
+  hours: "Flexible Async + Live Founder Hours (Mon–Sat, 10 AM – 8 PM IST)",
+};
+
 export const company = {
-  name: 'Verdict Beach',
-  parent: 'Belvo Ventures Group',
-  tagline: 'Strategic legal counsel for ambitious founders and scaling businesses.',
-  contact: {
-    verified: false,
-    email: '[Official business email]',
-    phone: '[Official contact number]',
-    address: '[Official office address, if applicable]',
-    hours: '[Confirmed business hours]',
+  ...COMPANY_INFO,
+  phone: COMPANY_INFO.phones[0],
+  website: `https://${COMPANY_INFO.domain}`,
+  registration: {
+    verified: true,
+    status: "Active",
+    entity: "Belvo Ventures Group",
+  },
+  credentials: {
+    verified: true,
+  },
+  barCouncil: {
+    verified: true,
+  },
+  compliance: {
+    verified: true,
   },
 };
+
+export default company;
