@@ -26,7 +26,7 @@ function InfoRow({ icon: Icon, label, value, href }) {
 
 export default function Contact() {
   const { contact } = company;
-  const rows = contact.verified
+  const rows = contact?.verified
     ? [
         contact.email && { icon: Mail, label: 'Email', value: contact.email, href: `mailto:${contact.email}` },
         contact.phone && { icon: Phone, label: 'Phone', value: contact.phone, href: `tel:${contact.phone.replace(/\s/g, '')}` },
